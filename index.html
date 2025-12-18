@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มาง้อค้าบ 🥺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #ffc1d1; /* ชมพูแบบในคลิป */
+            background-image: radial-gradient(#ff99b5 1.5px, transparent 1.5px);
+            background-size: 25px 25px;
+            font-family: 'Kanit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .main-title {
+            color: #ff3366;
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #fff;
+        }
+
+        .sub-title {
+            background: #fff;
+            padding: 5px 20px;
+            border-radius: 25px;
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* สไตล์หน้าต่าง Pop-up (Retro Windows Style) */
+        .window {
+            width: 320px;
+            background: #f0f0f0;
+            border: 2px solid #808080;
+            border-top-color: #fff;
+            border-left-color: #fff;
+            box-shadow: 2px 2px 0px #000;
+            display: none;
+            position: relative;
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #ff4d4d, #ff85a2);
+            color: white;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .close-btns {
+            display: flex;
+            gap: 2px;
+        }
+
+        .close-btn {
+            width: 16px;
+            height: 16px;
+            background: #c0c0c0;
+            border: 1px solid #000;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+        }
+
+        .window-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .alert-box {
+            background: #fff;
+            border: 1px solid #808080;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .warning-icon {
+            font-size: 40px;
+            color: #ffcc00;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .btn-next {
+            background: #e0e0e0;
+            border: 2px solid #808080;
+            border-top-color: #fff;
+            border-left-color: #fff;
+            padding: 5px 20px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-next:active {
+            border: 2px solid #fff;
+            border-top-color: #808080;
+            border-left-color: #808080;
+        }
+
+        /* ปุ่มเลือกหน้าสุดท้าย */
+        .choice-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        #btn-yes {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 150px;
+        }
+
+        #btn-no {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 150px;
+            transition: 0.1s;
+        }
+
+        /* หน้าจบ */
+        #final-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .cat-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div id="header-area">
+        <div class="main-title">มาง้อค้าบ 🥺</div>
+        <div class="sub-title">มารายงานตัวในฐานะความผิดงับ ⚡</div>
+    </div>
+
+    <div id="step1" class="window active">
+        <div class="window-header">
+            <span>🚨 ข้อหา: ปากเสีย 🙊</span>
+            <div class="close-btns"><div class="close-btn">_</div><div class="close-btn">□</div><div class="close-btn">X</div></div>
+        </div>
+        <div class="window-content">
+            <div class="alert-box">
+                <span class="warning-icon">⚠️</span>
+                เค้าขอโทษที่พูดไม่คิด เค้าผิดไปแล้วจริงๆ อย่าถือสาคนปากหมาเลยนะ
+            </div>
+            <button class="btn-next" onclick="nextStep(2)">ไปต่อ... ➡️</button>
+        </div>
+    </div>
+
+    <div id="step2" class="window">
+        <div class="window-header">
+            <span>🚨 บทลงโทษ: ยอมทุกอย่าง</span>
+            <div class="close-btns"><div class="close-btn">_</div><div class="close-btn">□</div><div class="close-btn">X</div></div>
+        </div>
+        <div class="window-content">
+            <div class="alert-box">
+                <span class="warning-icon">⚠️</span>
+                จะให้ทำอะไรยอมหมดเลย จะพาไปกินของอร่อยๆ หายงอนนะค้าบคนดี
+            </div>
+            <button class="btn-next" onclick="nextStep(3)">ไปต่อ... ➡️</button>
+        </div>
+    </div>
+
+    <div id="step3" class="window">
+        <div class="window-header">
+            <span>💌 คำตัดสินสุดท้าย</span>
+            <div class="close-btns"><div class="close-btn">_</div><div class="close-btn">□</div><div class="close-btn">X</div></div>
+        </div>
+        <div class="window-content">
+            <div style="font-size: 1.2rem; margin-bottom: 10px;">❤️</div>
+            <p>สำนึกผิดขั้นสุดแล้ว... ดีกันนะ?<br>กดตอบรับคำขอโทษเดี๋ยวนี้!</p>
+            <div class="choice-btns">
+                <button id="btn-yes" onclick="finish()">โอเค (หายงอน)</button>
+                <button id="btn-no" onmouseover="dodge()" onclick="dodge()">ไม่ (เชอะ)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="final-screen">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmZ3R4bmV3NjZ6eG96eG96eG96eG96eG96eG96eG96eG96JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/MDJ9IbxxvDUQM/giphy.gif" class="cat-img">
+        <h1 style="color: #ff3366; font-size: 2.5rem;">หายโกรธแล้วเย้! 🎉</h1>
+        <p style="background: white; padding: 10px 20px; border-radius: 15px;">ขอบคุณที่น่ารักกับเค้าเสมอนะ<br>ต่อไปจะทำตัวให้ดีขึ้นค้าบ</p>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noTexts = ["ไม่ (เชอะ)", "ปุ่มเสีย", "กดไม่ได้หรอก", "อย่าชนะ", "แน่จริงก็กดให้โดน"];
+
+        function nextStep(step) {
+            document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function dodge() {
+            const btnNo = document.getElementById('btn-no');
+            
+            // เปลี่ยนข้อความปุ่มตามจำนวนครั้งที่พยายามกด (เหมือนในคลิป)
+            if (noCount < noTexts.length) {
+                btnNo.innerText = noTexts[noCount];
+                noCount++;
+            }
+
+            // สุ่มตำแหน่งหนี
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function finish() {
+            document.getElementById('step3').style.display = 'none';
+            document.getElementById('header-area').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+            
+            // เอฟเฟกต์พลุกระดาษฉลอง
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a2', '#ff4d4d', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
